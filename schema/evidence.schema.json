@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jyeung11204/evidence-card/schema/evidence.schema.json",
+  "title": "Evidence",
+  "description": "Why an AI agent believes or proposes something: the claim and the sources behind it.",
+  "type": "object",
+  "required": ["claim", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the agent believes or proposes, as one sentence."
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Optional one-line suggestion of what to do about it."
+    },
+    "staleAfterDays": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 30,
+      "description": "A source older than this many days counts as stale."
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "kind", "stance", "observedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short title a person can scan."
+        },
+        "kind": { "enum": ["metric", "event", "document", "feedback", "person", "other"] },
+        "stance": {
+          "enum": ["supports", "contradicts", "context"],
+          "description": "Whether the source backs the claim, argues against it, or adds context."
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the fact was observed, not when the agent read it."
+        },
+        "origin": {
+          "type": "string",
+          "description": "Sources with the same origin count once. Defaults to the id."
+        },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "excerpt": { "type": "string", "description": "A short quote or number from the source." }
+      }
+    }
+  }
+}

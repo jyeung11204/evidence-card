@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>evidence-card</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+        background: #f5f5f7;
+        color: #1d1d1f;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #111113; color: #f2f2f5; }
+      }
+      .demo { max-width: 620px; margin: 0 auto; padding: 40px 20px 64px; }
+      .demo h1 { margin: 0 0 8px; font-size: 32px; }
+      .lede { margin: 0 0 32px; }
+      .demo-example h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; margin: 32px 0 10px; }
+      .demo-footer { margin-top: 40px; }
+      .demo-footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+/*
+ * evidence-card styles. Override the variables to match your product.
+ * Strength and stance are always written in words; color only repeats them.
+ */
+.ec {
+  --ec-font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ec-text: #1d1d1f;
+  --ec-muted: #5b5b63;
+  --ec-surface: #ffffff;
+  --ec-border: #d9d9de;
+  --ec-radius: 12px;
+  --ec-strong: #1f7a4d;
+  --ec-moderate: #2b5fb3;
+  --ec-weak: #8a5a00;
+  --ec-contested: #b3261e;
+  --ec-none: #5b5b63;
+  --ec-caution-bg: #fff6e0;
+
+  font-family: var(--ec-font);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ec-text);
+  background: var(--ec-surface);
+  border: 1px solid var(--ec-border);
+  border-radius: var(--ec-radius);
+  padding: 20px 22px;
+  max-width: 560px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ec {
+    --ec-text: #f2f2f5;
+    --ec-muted: #b4b4bd;
+    --ec-surface: #1c1c1f;
+    --ec-border: #3a3a40;
+    --ec-strong: #6fd3a0;
+    --ec-moderate: #8fb4ff;
+    --ec-weak: #f2c060;
+    --ec-contested: #ff8a80;
+    --ec-none: #b4b4bd;
+    --ec-caution-bg: #3a2f12;
+  }
+}
+
+.ec-header > * + * {
+  margin-top: 6px;
+}
+
+.ec-badge {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+}
+.ec-badge[data-strength="strong"] {
+  color: var(--ec-strong);
+}
+.ec-badge[data-strength="moderate"] {
+  color: var(--ec-moderate);
+}
+.ec-badge[data-strength="weak"] {
+  color: var(--ec-weak);
+}
+.ec-badge[data-strength="contested"] {
+  color: var(--ec-contested);
+}
+.ec-badge[data-strength="none"] {
+  color: var(--ec-none);
+}
+
+.ec-claim {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 8px 0 0;
+}
+
+.ec-recommendation,
+.ec-summary {
+  margin: 0;
+}
+.ec-summary {
+  color: var(--ec-muted);
+}
+
+.ec-cautions {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--ec-caution-bg);
+}
+.ec-cautions-title {
+  margin: 0;
+  font-weight: 700;
+}
+.ec-cautions ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.ec-sources {
+  margin-top: 14px;
+  border-top: 1px solid var(--ec-border);
+  padding-top: 10px;
+}
+.ec-sources summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.ec-sources summary:focus-visible,
+.ec-source a:focus-visible {
+  outline: 3px solid var(--ec-moderate);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ec-sources ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.ec-source {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+}
+.ec-source + .ec-source {
+  border-top: 1px dashed var(--ec-border);
+}
+
+.ec-stance {
+  font-weight: 700;
+  font-size: 15px;
+}
+.ec-stance[data-stance="supports"] {
+  color: var(--ec-strong);
+}
+.ec-stance[data-stance="contradicts"] {
+  color: var(--ec-contested);
+}
+.ec-stance[data-stance="context"] {
+  color: var(--ec-muted);
+}
+
+.ec-source-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ec-source a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.ec-excerpt {
+  font-size: 15px;
+}
+.ec-meta {
+  font-size: 15px;
+  color: var(--ec-muted);
+}
+.ec-stale {
+  color: var(--ec-weak);
+  font-weight: 700;
+}
