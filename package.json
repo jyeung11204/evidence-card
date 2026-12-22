@@ -27,7 +27,17 @@
   },
   "keywords": ["ai", "agents", "evidence", "explainability", "trust", "react", "design-system"],
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jyeung11204/evidence-card.git"
+  },
+  "homepage": "https://github.com/jyeung11204/evidence-card#readme",
+  "bugs": {
+    "url": "https://github.com/jyeung11204/evidence-card/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "peerDependencies": {
     "react": ">=18"
   },

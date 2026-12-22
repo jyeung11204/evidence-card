@@ -1,0 +1,58 @@
+name: Publish to npm
+
+# Publishes when a GitHub release is published.
+# Run it by hand first with "dry run" ticked: it checks the name and shows
+# what would be published, without needing a token or publishing anything.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: check and pack, but do not publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - run: npm run check
+
+      - name: Check the name and version on npm
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm. Raise the version first."
+            exit 1
+          fi
+          if maintainers=$(npm view "$name" maintainers 2>/dev/null) && [ -n "$maintainers" ]; then
+            echo "The name $name already exists on npm. Maintainers: $maintainers"
+            echo "Publishing works only if your npm account is one of them."
+          else
+            echo "The name $name is free on npm."
+          fi
+
+      - name: Publish
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Show what would be published
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: npm publish --dry-run --access public
